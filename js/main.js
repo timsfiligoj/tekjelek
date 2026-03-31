@@ -20,16 +20,30 @@
     });
   });
 
-  /* ========= RECORDS TABS ========= */
-  var tabButtons = document.querySelectorAll('.rec-tab');
-  tabButtons.forEach(function (btn) {
+  /* ========= GENERIC TABS ========= */
+  // Records tabs (Člani / Članice)
+  var recTabButtons = document.querySelectorAll('.rec-tab[data-tab]');
+  recTabButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var tab = this.getAttribute('data-tab');
       var tabM = document.getElementById('tab-m');
       var tabF = document.getElementById('tab-f');
       if (tabM) tabM.style.display = tab === 'm' ? 'block' : 'none';
       if (tabF) tabF.style.display = tab === 'f' ? 'block' : 'none';
-      tabButtons.forEach(function (b) { b.classList.remove('on'); });
+      recTabButtons.forEach(function (b) { b.classList.remove('on'); });
+      this.classList.add('on');
+    });
+  });
+
+  // Results year tabs
+  var yearTabButtons = document.querySelectorAll('.rec-tab[data-rtab]');
+  yearTabButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var year = this.getAttribute('data-rtab');
+      document.querySelectorAll('.rtab-panel').forEach(function (panel) {
+        panel.style.display = panel.getAttribute('data-rtab-panel') === year ? 'block' : 'none';
+      });
+      yearTabButtons.forEach(function (b) { b.classList.remove('on'); });
       this.classList.add('on');
     });
   });
@@ -105,7 +119,7 @@
         filterBtns.forEach(function (b) { b.classList.remove('on'); });
         this.classList.add('on');
 
-        document.querySelectorAll('.news-card[data-cat]').forEach(function (card) {
+        document.querySelectorAll('.news-card[data-cat], .news-card-link[data-cat]').forEach(function (card) {
           if (cat === 'vse' || card.getAttribute('data-cat') === cat) {
             card.classList.remove('hide-card');
           } else {
@@ -115,26 +129,6 @@
       });
     });
   }
-
-  /* ========= NEWS CARD EXPAND/COLLAPSE ========= */
-  document.querySelectorAll('.news-card').forEach(function (card) {
-    card.addEventListener('click', function (e) {
-      if (e.target.closest('a')) return; // don't interfere with links inside
-      var wasExpanded = this.classList.contains('expanded');
-      // collapse all others
-      document.querySelectorAll('.news-card.expanded').forEach(function (c) {
-        c.classList.remove('expanded');
-      });
-      // toggle clicked
-      if (!wasExpanded) {
-        this.classList.add('expanded');
-        // scroll into view smoothly
-        setTimeout(function () {
-          card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }, 50);
-      }
-    });
-  });
 
   /* ========= CONTACT FORM ========= */
   var form = document.getElementById('contact-form');
