@@ -1,0 +1,11 @@
+{
+  "name": "tekjelek",
+  "version": "1.0.0",
+  "description": "ŠD Tek je lek – Tekaško društvo Logatec",
+  "scripts": {
+    "dev": "browser-sync start --server --files 'css/*.css, js/*.js, *.html' --port 3000 --no-notify"
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.4"
+  }
+}
